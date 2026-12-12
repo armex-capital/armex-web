@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /generar-qr
+Disallow: /verificar/
+Disallow: /equipo/
+
+Sitemap: https://armexcapital.com/sitemap.xml

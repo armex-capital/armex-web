@@ -1,2 +1,9 @@
-# Redirects
+# Contratos: los QR impresos apuntan a /verificar/TOKEN (se conserva del sitio anterior)
 /verificar/:token  /verificar/?t=:token  301
+# Páginas del sitio anterior
+/servicios        /#la-firma               301
+/servicios.html   /#la-firma               301
+/quienes-somos    /#la-firma               301
+/contacto         /#relaciones-privadas    301
+/productos        /                        301
+/index.html       /                        301

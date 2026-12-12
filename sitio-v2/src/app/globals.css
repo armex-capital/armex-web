@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+/* ARMEX CAPITAL — tokens del sitio (plan 11_SITIO_WEB/PLAN_REDISENO_SITIO.md) */
+/*
+ * Tokens semánticos. Los nombres vienen del modo oscuro:
+ *   night = fondo · ink = paneles · ivory = texto principal · mist = texto secundario
+ * En modo claro (html.light) cambian sus valores, no sus nombres.
+ */
+@theme inline {
+  --color-night: var(--bg);
+  --color-ink: var(--panel);
+  --color-steel: var(--panel-2);
+  --color-ivory: var(--fg);
+  --color-mist: var(--muted);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-on-gold: #080d16;
+  --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
+  --color-line-strong: var(--line-strong);
+  --font-sans: var(--font-manrope);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root,
+html.dark {
+  color-scheme: dark;
+  --bg: #080d16;
+  --panel: #111c2e;
+  --panel-2: #1c3047;
+  --fg: #f5f5f2;
+  --muted: #a7afbc;
+  --gold: #b8a079;
+  --gold-soft: #d4c19c;
+  --line: rgb(255 255 255 / 0.1);
+  --line-soft: rgb(255 255 255 / 0.06);
+  --line-strong: rgb(255 255 255 / 0.22);
+  --metal-a: #e2d2b0;
+  --metal-b: #b8a079;
+  --metal-c: #9c8560;
+  --mark-a: #f0e2c0;
+  --mark-b: #c9ae7c;
+  --mark-c: #8f7650;
+}
+
+html.light {
+  color-scheme: light;
+  --bg: #edf1f6;
+  --panel: #ffffff;
+  --panel-2: #dfe6ef;
+  --fg: #0e1b2e;
+  --muted: #566274;
+  --gold: #a8874f;
+  --gold-soft: #c2a36c;
+  --line: rgb(14 27 46 / 0.1);
+  --line-soft: rgb(14 27 46 / 0.06);
+  --line-strong: rgb(14 27 46 / 0.24);
+  --metal-a: #c7a465;
+  --metal-b: #a8874f;
+  --metal-c: #7e6331;
+  --mark-a: #2c4568;
+  --mark-b: #16294a;
+  --mark-c: #0e1b2e;
+}
+
+/* Cambio de tema suave (solo colores, sin mover nada) */
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: background-color 0.5s ease, border-color 0.5s ease, color 0.5s ease, fill 0.5s ease !important;
+}
+
+html {
+  background: var(--color-night);
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-night);
+  color: var(--color-ivory);
+  font-family: var(--font-manrope), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Las estrellas solo existen de noche */
+html.light .stars {
+  opacity: 0;
+}
+
+::selection {
+  background: rgb(184 160 121 / 0.35);
+  color: var(--color-ivory);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Títulos display: delgados, enormes, interletra cerrado */
+.display {
+  font-weight: 300;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+}
+
+/* Etiquetas pequeñas en mayúsculas con interletra amplio */
+.eyebrow {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+/* Texto de documentos legales */
+.legal-body {
+  display: grid;
+  gap: 1.25rem;
+  font-weight: 300;
+  line-height: 1.75;
+  color: color-mix(in srgb, var(--fg) 82%, transparent);
+}
+.legal-body strong {
+  font-weight: 500;
+  color: var(--fg);
+}
+
+/* Dorado metálico en texto: degradado sutil, no brillo de casino */
+.text-metal {
+  background: linear-gradient(180deg, var(--metal-a) 0%, var(--metal-b) 55%, var(--metal-c) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes scrollcue {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(200%); }
+}
+
+/* Muro de mercados: dos filas que se desplazan sin fin (el contenido va duplicado). */
+@keyframes marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+.marquee {
+  animation: marquee var(--marquee-dur, 60s) linear infinite;
+}
+.marquee-rev {
+  animation-direction: reverse;
+}
+.marquee-wall:hover .marquee {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
