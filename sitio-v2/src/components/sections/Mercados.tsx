@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { motion, useInView, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 import { Reveal } from "../Reveal";
 
@@ -121,6 +121,8 @@ function Row({ items, reverse, dur }: { items: (typeof INSTRUMENTOS)[number][]; 
 export function Mercados() {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
+  // La marquesina se pausa cuando el muro no está en pantalla.
+  const live = useInView(ref, { margin: "100px 0px" });
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const rotX = useTransform(scrollYProgress, [0, 0.5, 1], reduce ? [38, 38, 38] : [52, 36, 26]);
   const rotZ = useTransform(scrollYProgress, [0, 1], reduce ? [-12, -12] : [-16, -9]);
@@ -152,6 +154,7 @@ export function Mercados() {
 
       {/* Muro 3D */}
       <div
+        data-live={live || undefined}
         ref={ref}
         className="marquee-wall relative mt-10 h-[460px] overflow-hidden md:mt-6 md:h-[620px]"
         style={{ perspective: "1400px" }}

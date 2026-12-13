@@ -15,6 +15,7 @@ export function Starfield({ density = 0.00012, className = "" }: { density?: num
     let h = 0;
     let raf = 0;
     let visible = true;
+    let lastDraw = -1e9;
 
     const seed = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -35,6 +36,12 @@ export function Starfield({ density = 0.00012, className = "" }: { density?: num
     };
 
     const draw = (t: number) => {
+      // El parpadeo es lento: 30 cuadros por segundo se ven igual y cuestan la mitad.
+      if (!reduce && t - lastDraw < 32) {
+        if (visible) raf = requestAnimationFrame(draw);
+        return;
+      }
+      lastDraw = t;
       ctx.clearRect(0, 0, w, h);
       for (const st of stars) {
         const tw = reduce ? 1 : 0.65 + 0.35 * Math.sin(t * st.s + st.o);
@@ -52,6 +59,7 @@ export function Starfield({ density = 0.00012, className = "" }: { density?: num
     draw(0);
     const ro = new ResizeObserver(() => {
       seed();
+      lastDraw = -1e9;
       draw(performance.now());
     });
     ro.observe(c);

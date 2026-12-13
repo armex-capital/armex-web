@@ -152,6 +152,7 @@ html.light .stars {
 .marquee-rev {
   animation-direction: reverse;
 }
+.marquee-wall:not([data-live]) .marquee,
 .marquee-wall:hover .marquee {
   animation-play-state: paused;
 }

@@ -75,6 +75,8 @@ export function GlobeCanvas({ progress }: { progress: MotionValue<number> }) {
     let last = performance.now();
     let lastKey = "";
     let alive = true;
+    let visible = true;
+    let lastOver = 0;
     const fontFamily = getComputedStyle(document.body).fontFamily;
 
     const load = async (file: string) => {
@@ -335,6 +337,11 @@ export function GlobeCanvas({ progress }: { progress: MotionValue<number> }) {
 
     const frame = (now: number) => {
       if (!alive) return;
+      // Fuera de pantalla no se dibuja nada; el observador reanuda el ciclo al volver.
+      if (!visible) {
+        raf = 0;
+        return;
+      }
       const dt = Math.min(64, now - last) / 1000;
       last = now;
       const target = progress.get();
@@ -345,19 +352,33 @@ export function GlobeCanvas({ progress }: { progress: MotionValue<number> }) {
       const light = document.documentElement.classList.contains("light");
       const P = light ? PALETTES.light : PALETTES.dark;
       const key = `${light}|${s.cx.toFixed(1)}|${s.cy.toFixed(1)}|${s.r.toFixed(1)}|${s.lon.toFixed(2)}|${s.lat.toFixed(2)}|${!!land50}|${!!land110}`;
-      if (key !== lastKey) {
+      const moving = key !== lastKey;
+      if (moving) {
         drawBase(s, P);
         lastKey = key;
       }
-      drawOverlay(s, now, P);
+      // En reposo solo quedan el pulso de la sede y los arcos: 30 cuadros por segundo bastan.
+      if (moving || now - lastOver > 32) {
+        drawOverlay(s, now, P);
+        lastOver = now;
+      }
       raf = requestAnimationFrame(frame);
     };
+    const io = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible && alive && !raf) {
+        last = performance.now();
+        raf = requestAnimationFrame(frame);
+      }
+    });
+    io.observe(base);
     raf = requestAnimationFrame(frame);
 
     return () => {
       alive = false;
       cancelAnimationFrame(raf);
       ro.disconnect();
+      io.disconnect();
     };
   }, [progress]);
 

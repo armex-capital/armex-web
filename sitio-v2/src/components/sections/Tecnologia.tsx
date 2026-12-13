@@ -128,6 +128,7 @@ function Radar({ on, reduce }: { on: boolean; reduce: boolean }) {
         <line x1="120" x2="120" y1="0" y2="120" />
       </g>
       <motion.g
+        key={on && !reduce ? "loop" : "still"}
         style={{ originX: "120px", originY: "60px" }}
         animate={on && !reduce ? { rotate: 360 } : undefined}
         transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
@@ -136,7 +137,7 @@ function Radar({ on, reduce }: { on: boolean; reduce: boolean }) {
       </motion.g>
       {BLIPS.map(([x, y], i) => (
         <motion.circle
-          key={i}
+          key={`${i}-${reduce}`}
           cx={x}
           cy={y}
           r="3"
@@ -174,7 +175,9 @@ const CARDS = [
 export function Tecnologia() {
   const ref = useRef<HTMLUListElement>(null);
   const on = useInView(ref, { once: true, margin: "0px 0px -15% 0px" });
-  const reduce = !!useReducedMotion();
+  // Las animaciones en bucle solo corren mientras la sección está en pantalla.
+  const live = useInView(ref);
+  const reduce = !!useReducedMotion() || !live;
 
   return (
     <section id="tecnologia" className="relative scroll-mt-24 px-6 py-28 md:py-40">
