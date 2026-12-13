@@ -1,0 +1,11 @@
+// Despliegue en el Worker que sirve armexcapital.com (solo archivos estáticos).
+// Vista previa:   npx wrangler versions upload --preview-alias sitio-v2
+// Publicar:       npx wrangler deploy        (solo con OK de Javier)
+{
+  "name": "broad-meadow-f147",
+  "compatibility_date": "2026-06-29",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}
